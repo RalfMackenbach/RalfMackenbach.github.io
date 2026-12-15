@@ -1,181 +1,103 @@
-/* Global Styles */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --text: #222;
+    --muted: #666;
+    --accent: #2b6c8f;
+}
+
 body {
-    /* changed to a serif font as requested */
     font-family: Georgia, 'Times New Roman', Times, serif;
-    line-height: 1.6;
-    color: #2c3e50;
-    background-color: #ffffff;
-    min-height: 100vh;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--text);
+    background: #fff;
 }
 
-/* Header Styles */
-header {
-    background-color: #b8d8ea;
-    color: #2c3e50;
-    text-align: center;
-    padding: 3.5rem 2rem;
-}
-
-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    font-weight: 600;
-}
-
-header .sponsor {
-    font-size: 1.1rem;
-    font-style: italic;
-    opacity: 0.85;
-    color: #34495e;
-}
-
-/* Main Content */
 main {
-    max-width: 1200px;
+    max-width: 36rem;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 6rem 1.5rem 4rem;
 }
 
-/* Main Text Section */
-.main-text {
-    background-color: #ffffff;
-    padding: 2.5rem;
-    margin-bottom: 3rem;
-    text-align: center;
-    font-size: 1.1rem;
+h1 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--accent);
 }
 
-/* Photos Section */
-.photos {
-    margin-bottom: 3rem;
+article p {
+    margin-bottom: 1.1rem;
 }
 
-.photo-container {
-    display: flex;
-    gap: 2rem;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.photo-item {
-    flex: 1;
-    min-width: 300px;
-    max-width: 500px;
-    background-color: #ffffff;
-}
-
-.photo-item img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    display: block;
-}
-
-.photo-item .caption {
-    padding: 1.25rem;
-    text-align: center;
-    font-size: 0.9rem;
-    color: #5a6c7d;
-    font-style: italic;
-    background-color: #f8f9fa;
-}
-
-/* Information Section */
-.information {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-bottom: 3rem;
-}
-
-.info-column {
-    background-color: #f8f9fa;
-    padding: 2.5rem;
-}
-
-.info-column h2 {
-    color: #4a90a4;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
+strong {
     font-weight: 600;
 }
 
-.info-column p {
-    line-height: 1.8;
-    color: #5a6c7d;
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
 }
 
-/* Footer */
-footer {
-    background-color: #b8d8ea;
-    color: #2c3e50;
-    text-align: center;
-    padding: 2.5rem 2rem;
-    margin-top: 4rem;
+a:hover {
+    text-decoration-thickness: 2px;
 }
 
-.footer-logos {
-    display: inline-flex;
-    gap: 2rem;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 1.5rem;
+.contact {
+    margin-top: 2rem;
+    color: var(--muted);
 }
 
-/* small logo size - tweak as necessary */
-.footer-logo {
-    max-height: 48px;
-    height: auto;
-    width: auto;
-    display: inline-block;
+/* Language switch */
+.lang-switch {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    display: flex;
+    gap: 0.6rem;
 }
 
-/* ensure text spacing remains neat */
-footer p {
-    margin: 0.5rem 0;
-    color: #34495e;
-    font-weight: 500;
+.lang-switch button {
+    width: 30px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid #ccc;
+    background: none;
+    cursor: pointer;
+    opacity: 0.45;
+    transition: opacity 0.15s;
 }
 
-footer p:first-child {
-    /* previously styled the sponsor line; now it will apply to the first remaining paragraph (contact) */
-    font-style: normal;
-    margin-bottom: 0.5rem;
+.lang-switch button svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-    header h1 {
-        font-size: 2rem;
-    }
+.lang-switch button:hover,
+.lang-switch button:focus-visible,
+.lang-switch button[aria-pressed="true"] {
+    opacity: 1;
+}
 
-    header .sponsor {
-        font-size: 1rem;
-    }
+.lang-switch button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
 
+@media (max-width: 600px) {
     main {
-        padding: 1rem;
+        padding-top: 4.5rem;
     }
 
-    .photo-container {
-        flex-direction: column;
-    }
-
-    .photo-item {
-        max-width: 100%;
-    }
-
-    .information {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-logo {
-        max-height: 36px;
+    h1 {
+        font-size: 1.7rem;
     }
 }

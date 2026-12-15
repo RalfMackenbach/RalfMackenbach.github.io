@@ -1,2 +1,3 @@
 # RalfMackenbach.github.io
-GitHub Pages
+
+Personal academic page of Ralf Mackenbach, served by GitHub Pages at www.ralfmackenbach.nl.
